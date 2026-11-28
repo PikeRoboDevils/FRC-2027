@@ -58,8 +58,8 @@ public class Module {
         Dconfig.idleMode(IdleMode.kCoast);
         Tconfig.idleMode(IdleMode.kBrake);
 
-            Dconfig.encoder.positionConversionFactor(1/6.75); //MK4i L2 Gearing
-            Dconfig.encoder.velocityConversionFactor(1/6.75); //MK4i L2 Gearing
+            Dconfig.encoder.positionConversionFactor(1/6.75); // MK4i L2 Gearing
+            Dconfig.encoder.velocityConversionFactor(60/6.75); // RPM -> M/s MK4i L2 Gearing
             Tconfig.absoluteEncoder.positionConversionFactor( 1/(150/7) ); // MK4i steering gear ratio
 
         Dconfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder);
@@ -84,8 +84,8 @@ public class Module {
     }
 
     private void setDriveVel(double velocity) {
-        // Dmotor.getClosedLoopController().setSetpoint(velocity, ControlType.kVelocity);
-        Dmotor.set(velocity/maxSpeed);
+        Dmotor.getClosedLoopController().setSetpoint(velocity, ControlType.kVelocity);
+        // Dmotor.set(velocity/maxSpeed); // Simple  
     }
 
     private void setTurnPos(double position) {

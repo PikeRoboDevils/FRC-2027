@@ -78,6 +78,9 @@ public class SwerveSubsystem extends SubsystemBase {
         var moduleStates = kinematics.toSwerveModuleStates(speeds);
         Logger.recordOutput("Swerve/Modules/Raw Module Setpoints", moduleStates);
 
+        // Desaturation
+        SwerveDriveKinematics.desaturateWheelSpeeds(moduleStates, maxSpeed);
+
         for (int i = 0; i<ModuleIndex.length; i++) {
             // Optimize Turning
             moduleStates[i].optimize( new Rotation2d(ModuleIndex[i].getTurnPos()));
@@ -87,6 +90,8 @@ public class SwerveSubsystem extends SubsystemBase {
                 moduleStates[i]
                 .angle
                 .minus(new Rotation2d(ModuleIndex[i].getTurnPos())).getCos();
+
+
 
             // Set State
             ModuleIndex[i].setState( moduleStates[i]);

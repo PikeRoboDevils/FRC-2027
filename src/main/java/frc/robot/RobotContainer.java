@@ -54,7 +54,7 @@ drivebase.setDefaultCommand(
     );
 
 
-    driver.b().whileTrue(Commands.run(()->drivebase.setAngle(0),drivebase));
+    driver.b().onTrue(Commands.run(()->drivebase.setAngle(0),drivebase));
 
     driver.x().whileTrue(Commands.run(()->drivebase.lock(),drivebase));
 

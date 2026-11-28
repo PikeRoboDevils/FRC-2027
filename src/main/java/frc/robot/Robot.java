@@ -37,7 +37,7 @@ public class Robot extends LoggedRobot {
         Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
         break;
       case SIM:
-        setUseTiming(false); // Run as fast as possible
+        break;
 
       case REPLAY:
         setUseTiming(false); // Run as fast as possible
