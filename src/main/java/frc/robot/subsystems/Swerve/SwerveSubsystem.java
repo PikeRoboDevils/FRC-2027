@@ -11,6 +11,8 @@ import org.littletonrobotics.junction.Logger;
 
 import com.ctre.phoenix6.hardware.Pigeon2;
 
+import choreo.trajectory.SwerveSample;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -32,9 +34,15 @@ public class SwerveSubsystem extends SubsystemBase {
     private SwerveDriveKinematics kinematics = new SwerveDriveKinematics(
         m_frontLeftLocation, m_frontRightLocation, m_backLeftLocation, m_backRightLocation );
 
-    public Pose2d pose;
+    private Pose2d pose;
 
     private SwerveDriveOdometry m_odometry;
+    
+    // AutoDrive Controllers
+    private final PIDController xController = new PIDController(10.0, 0.0, 0.0);
+    private final PIDController yController = new PIDController(10.0, 0.0, 0.0);
+    private final PIDController headingController = new PIDController(7.5, 0.0, 0.0);
+
     /**
      * Creates New Swerve Drivebase 
      * Using the CanIDs set in Constants/Swerve/CanIDs  <p>
@@ -42,6 +50,8 @@ public class SwerveSubsystem extends SubsystemBase {
      * Rev Hardware Client, Pheonix Tuner etc)
      */
     public SwerveSubsystem() {
+        headingController.enableContinuousInput(-Math.PI, Math.PI);
+
         fl = new Module(CanIDs.flD,CanIDs.flT);
         fr = new Module(CanIDs.frD, CanIDs.frT);
         bl = new Module(CanIDs.blD,CanIDs.blT);
@@ -66,6 +76,22 @@ public class SwerveSubsystem extends SubsystemBase {
      */
     public ChassisSpeeds joystickSpeeds(double x, double y, double theta) {
         return new ChassisSpeeds(x*maxSpeed,y*maxSpeed,theta*maxAngularSpeed);
+    }
+
+    /** A function Exclusively for following Auto Trajectories
+     * @param SwerveSample should come from a loaded trajectory
+     */
+    public void followTrajectory(SwerveSample sample) {
+        // Generate the next velocities for the robot
+
+        ChassisSpeeds velocities = new ChassisSpeeds(
+            sample.vx + xController.calculate(pose.getX(), sample.x),
+            sample.vy + yController.calculate(pose.getY(), sample.y),
+            sample.omega + headingController.calculate(pose.getRotation().getRadians(), sample.heading)
+        );
+
+        // Apply the generated velocities
+        setChasisSpeeds(ChassisSpeeds.fromFieldRelativeSpeeds(velocities, getAngle())); 
     }
 
     /**
@@ -128,6 +154,16 @@ public class SwerveSubsystem extends SubsystemBase {
     //    pigeon2.setYaw(theta); // Will mess up Odometry
     resetPose(new Pose2d(pose.getTranslation(), new Rotation2d(theta)));
     }
+
+    
+    /**
+     * 
+     * @return Odometrty Pose of the Robot 
+     */
+    public Pose2d getPose() {
+       return pose;  
+    }
+
 
     /**
      * Locks the drivebase <p>

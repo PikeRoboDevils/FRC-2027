@@ -1,0 +1,32 @@
+{
+ "name":"driveToHub",
+ "version":3,
+ "snapshot":{
+  "waypoints":[],
+  "constraints":[],
+  "targetDt":0.05
+ },
+ "params":{
+  "waypoints":[
+    {"x":{"exp":"end.x", "val":7.802740097045898}, "y":{"exp":"end.y", "val":5.944619655609131}, "heading":{"exp":"end.heading", "val":0.0}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"3.631880044937134 m", "val":3.631880044937134}, "y":{"exp":"5.398899555206299 m", "val":5.398899555206299}, "heading":{"exp":"0 deg", "val":0.0}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":false, "overrideIntervals":false},
+    {"x":{"exp":"2.8327901363372803 m", "val":2.8327901363372803}, "y":{"exp":"4.3854193687438965 m", "val":4.3854193687438965}, "heading":{"exp":"0 deg", "val":0.0}, "intervals":40, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
+  "constraints":[
+    {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
+    {"from":"last", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
+    {"from":0, "to":1, "data":{"type":"KeepInRectangle", "props":{"x":{"exp":"0.15592002868652344 m", "val":0.15592002868652344}, "y":{"exp":"-0.11694002151489258 m", "val":-0.11694002151489258}, "w":{"exp":"16.541 m", "val":16.541}, "h":{"exp":"8.0692 m", "val":8.0692}}}, "enabled":false},
+    {"from":1, "to":"last", "data":{"type":"PointAt", "props":{"x":{"exp":"4.606379508972168 m", "val":4.606379508972168}, "y":{"exp":"4.034599304199219 m", "val":4.034599304199219}, "tolerance":{"exp":"1 deg", "val":0.017453292519943295}, "flip":false}}, "enabled":true}],
+  "targetDt":{
+   "exp":"0.05 s",
+   "val":0.05
+  }
+ },
+ "trajectory":{
+  "config":null,
+  "sampleType":null,
+  "waypoints":[],
+  "samples":[],
+  "splits":[]
+ },
+ "events":[]
+}
