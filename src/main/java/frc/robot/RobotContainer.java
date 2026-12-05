@@ -6,6 +6,7 @@ package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
+import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.Swerve.SwerveSubsystem;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -31,32 +32,25 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     drivebase = new SwerveSubsystem();
-    // Configure the trigger bindings
+
     configureBindings();
+
+
   }
 
+  /**
+   * This Function is to seperate all controller code from robot operation 
+   * code should be run after: subsystems are created, and before: any thing that requires controls to work <p>
+   * Scroll down to find me and change The Controls
+   */
   private void configureBindings() {
 
-// Robot Relative
-    // Commands.run(()->{
-    //   var speeds = drivebase.joystickSpeeds(0, 0, 0);
-    //   drivebase.setChasisSpeeds(speeds);
-    // }, drivebase);
+// Drive Command
+drivebase.setDefaultCommand(DriveCommands.driveSimple(()->driver.getLeftX(), ()-> driver.getLeftY(), ()-> driver.getRightX(), drivebase));
 
-// Field Relative
-drivebase.setDefaultCommand(
-    Commands.run(()->{
-      var speeds = drivebase.joystickSpeeds(driver.getLeftX(), driver.getLeftY(), driver.getRightX());
-      drivebase.setChasisSpeeds(
-        ChassisSpeeds.fromFieldRelativeSpeeds(speeds, drivebase.getAngle())
-      );
-    }, drivebase)
-    );
+    driver.b().onTrue(DriveCommands.resetGyro(drivebase));
 
-
-    driver.b().onTrue(Commands.run(()->drivebase.setAngle(0),drivebase));
-
-    driver.x().whileTrue(Commands.run(()->drivebase.lock(),drivebase));
+    driver.x().whileTrue(DriveCommands.lock(drivebase));
 
 
   }
